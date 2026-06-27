@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glimy — Take your brain back</title>
+    <meta name="description" content="Glimy is a gamified focus app for iOS. Block distracting apps, run focus sessions, build streaks, and unlock themes — all on-device with Apple Screen Time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand: #7C6BD6;
+            --brand-dark: #5E4FB5;
+            --brand-soft: #EDE9FB;
+            --accent: #E0A458;
+            --bg-main: #F6F4FB;
+            --bg-surface: #FFFFFF;
+            --bg-dark: #1B1A22;
+            --bg-dark-surface: #292833;
+            --text-primary: #221F2E;
+            --text-secondary: #6B6779;
+            --text-light: #ECEAF3;
+            --text-light-secondary: #A4A0B3;
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', -apple-system, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+        .hero { text-align: center; padding: 80px 24px 60px; }
+        .hero-icon {
+            width: 100px; height: 100px; border-radius: 22px;
+            margin: 0 auto 24px; display: block;
+            box-shadow: 0 8px 32px rgba(124, 107, 214, 0.32);
+        }
+        .hero h1 { font-size: 3rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+        .hero .tagline { font-size: 1.35rem; color: var(--brand-dark); font-weight: 600; margin-bottom: 8px; }
+        .hero .subtitle { font-size: 1.1rem; color: var(--text-secondary); font-weight: 300; margin-bottom: 32px; }
+        .app-store-badge { display: inline-block; transition: transform 0.2s; }
+        .app-store-badge:hover { transform: scale(1.05); }
+        .app-store-badge img { height: 54px; }
+        .how-it-works { padding: 60px 24px; }
+        .section-title { text-align: center; font-size: 1.8rem; font-weight: 700; margin-bottom: 40px; }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .step { text-align: center; padding: 32px 20px; background: var(--bg-surface); border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .step-number {
+            width: 48px; height: 48px; border-radius: 50%; background: var(--brand); color: white;
+            font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+        }
+        .step h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .step p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+        .features { background: var(--bg-dark); color: var(--text-light); padding: 60px 24px; }
+        .features .section-title { color: var(--text-light); }
+        .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 800px; margin: 0 auto; }
+        .feature-card { background: var(--bg-dark-surface); border-radius: var(--radius); padding: 28px 24px; }
+        .feature-card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+        .feature-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+        .feature-card p { font-size: 0.88rem; color: var(--text-light-secondary); line-height: 1.5; }
+        .feature-card.premium { border: 1px solid var(--accent); }
+        .feature-card.premium h3::after { content: ' Pro'; color: var(--accent); font-weight: 600; font-size: 0.8rem; }
+        .cta { text-align: center; padding: 60px 24px; }
+        .cta h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .cta p { color: var(--text-secondary); margin-bottom: 24px; }
+        footer { background: var(--bg-dark); color: var(--text-light-secondary); padding: 40px 24px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
+        .footer-links a { color: var(--text-light-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--brand); }
+        footer .contact { font-size: 0.85rem; margin-top: 8px; }
+        footer .contact a { color: var(--brand); text-decoration: none; }
+        footer .copyright { font-size: 0.8rem; margin-top: 16px; color: #777; }
+        @media (max-width: 600px) {
+            .hero { padding: 60px 20px 40px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero .tagline { font-size: 1.1rem; }
+            .steps { grid-template-columns: 1fr; gap: 16px; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <img class="hero-icon" src="icon.png" alt="Glimy App Icon">
+    <h1>Glimy</h1>
+    <p class="tagline">Take your brain back.</p>
+    <p class="subtitle">Beat the doomscroll. Get your focus, time, and attention back.</p>
+    <a class="app-store-badge" href="https://apps.apple.com/app/idYOUR_APP_ID" aria-label="Download on the App Store">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+    </a>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Pick what to block</h3>
+                <p>Choose the apps and sites that pull you in. Glimy uses Apple Screen Time to shield them — all on your device.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Start a focus session</h3>
+                <p>Set a timer and lock in. Your chosen apps stay shielded until the session ends.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Build your streak</h3>
+                <p>Every session counts. Keep the streak alive to unlock scenic themes and watch your focus compound.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">&#x1F6E1;&#xFE0F;</div>
+                <h3>App Blocking</h3>
+                <p>Shield distracting apps during focus sessions with Apple Screen Time. Block stays on your device.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">&#x23F1;&#xFE0F;</div>
+                <h3>Focus Sessions</h3>
+                <p>Timed sessions that keep you off the apps that derail you, with a clean, calm interface.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">&#x1F525;</div>
+                <h3>Streaks</h3>
+                <p>Turn self-control into a game. Daily streaks reward consistency and keep you coming back.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">&#x1F512;</div>
+                <h3>Privacy First</h3>
+                <p>No account. No backend. No ads. Your data stays on your device — Glimy never sees the apps you block.</p>
+            </div>
+            <div class="feature-card premium">
+                <div class="icon">&#x1F3DE;&#xFE0F;</div>
+                <h3>Scenic Themes</h3>
+                <p>Unlock every scenic world instantly with Glimy Pro instead of grinding your streak.</p>
+            </div>
+            <div class="feature-card premium">
+                <div class="icon">&#x1F9E0;</div>
+                <h3>Deep Focus</h3>
+                <p>Lock-in mode and unlimited blockers for when you need to go all the way. Glimy Pro.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Reclaim your attention</h2>
+    <p>Beat the doomscroll, one focus session at a time.</p>
+    <a class="app-store-badge" href="https://apps.apple.com/app/idYOUR_APP_ID" aria-label="Download on the App Store">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+    </a>
+</section>
+
+<footer>
+    <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+    <p class="contact">Contact: <a href="mailto:hello@glim.app">hello@glim.app</a></p>
+    <p class="copyright">&copy; 2026 Glimy. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
